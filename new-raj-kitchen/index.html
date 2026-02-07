@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>Raj Kitchen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+    <!-- HAMBURGER MENU -->
+    <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- SIDE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <h2>Raj Kitchen</h2>
+            <button class="close-menu" id="closeMenu">&times;</button>
+        </div>
+        <nav class="menu-items">
+            <a href="#home" class="menu-item">Home</a>
+            <a href="#about" class="menu-item">About Us</a>
+            <a href="#contact-info" class="menu-item">Contact</a>
+            <a href="#rules" class="menu-item">Terms & Conditions</a>
+        </nav>
+    </div>
+
+    <!-- MENU OVERLAY -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <button class="lang-toggle" id="langToggle">
+            <i class="fas fa-globe"></i> <span id="langText">मराठी</span>
+        </button>
+        <h1>Raj Kitchen</h1>
+        <p id="headerSubtitle"></p>
+    </div>
+
+    <!-- CATEGORY CARDS -->
+    <div class="decoration-top">
+        <div class="decoration-center"></div>
+    </div>
+
+    <div class="container">
+        <div class="categories-grid">
+            <div class="category-card" onclick="scrollToCategory('ROTI / BREAD')">
+                <div class="card-icon">🍞</div>
+                <div class="card-title" id="cat-roti">Roti/Puri<br>पोळी/पुरी</div>
+            </div>
+            <div class="category-card" onclick="scrollToCategory('RICE')">
+                <div class="card-icon">🍚</div>
+                <div class="card-title" id="cat-rice">Rice<br>भात</div>
+            </div>
+            <div class="category-card" onclick="scrollToCategory('DAL')">
+                <div class="card-icon">🍲</div>
+                <div class="card-title" id="cat-dal">Dal<br>डाळ</div>
+            </div>
+            <div class="category-card" onclick="scrollToCategory('VEG CURRIES')">
+                <div class="card-icon">🥘</div>
+                <div class="card-title" id="cat-vegc">Veg Curries<br>भाजी</div>
+            </div>
+            <div class="category-card" onclick="scrollToCategory('PANEER ITEMS')">
+                <div class="card-icon">🧀</div>
+                <div class="card-title" id="cat-paneer">Paneer<br>पनीर</div>
+            </div>
+            <div class="category-card" onclick="scrollToCategory('NON-VEG ITEMS')">
+                <div class="card-icon">🍗</div>
+                <div class="card-title" id="cat-nonveg">Non-Veg<br>मांसाहार</div>
+            </div>
+            <div class="category-card" onclick="scrollToCategory('SNACKS')">
+                <div class="card-icon">🥐</div>
+                <div class="card-title" id="cat-snacks">Snacks<br>नाश्ता</div>
+            </div>
+            <div class="category-card" onclick="scrollToCategory('DESSERTS')">
+                <div class="card-icon">🍰</div>
+                <div class="card-title" id="cat-desserts">Desserts<br>गोड पदार्थ</div>
+            </div>
+            <div class="category-card" onclick="scrollToCategory('SWEETS (PIECE-BASED)')">
+                <div class="card-icon">🍬</div>
+                <div class="card-title" id="cat-sweets">Sweets<br>मिठाई</div>
+            </div>
+            <div class="category-card" onclick="scrollToCategory('SALADS & CHUTNEYS')">
+                <div class="card-icon">🥗</div>
+                <div class="card-title" id="cat-salads">Salads<br>कोशिंबीर</div>
+            </div>
+            <div class="category-card" onclick="scrollToCategory('CHINESE ITEMS')">
+                <div class="card-icon">🥡</div>
+                <div class="card-title" id="cat-chinese">Chinese<br>चायनीज</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTAINER WITH MENU -->
+    <div class="container">
+        <div id="menuSection"></div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="container">
+        <div class="order-summary-container">
+            <h2 id="orderHeading">Your Order</h2>
+            <div class="order-items" id="orderItems">
+                <div class="order-empty">
+                    <div class="order-empty-icon">🛒</div>
+                    <p id="orderEmptyText">No items added</p>
+                </div>
+            </div>
+            <div class="order-total">
+                <div class="order-total-label" id="totalLabel">Total:</div>
+                <div class="order-total-amount" id="orderTotal">₹0</div>
+            </div>
+            <div class="action-buttons">
+                <button class="whatsapp-btn" id="whatsappBtn" disabled>
+                    <i class="fab fa-whatsapp"></i>
+                    <span id="whatsappText">Order on WhatsApp</span>
+                </button>
+                <button class="clear-btn" id="clearBtn" style="display:none;">
+                    Clear Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING BUTTONS -->
+    <a href="https://wa.me/+919370002119" target="_blank" class="floating-whatsapp" title="Message on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="tel:+919370002119" class="floating-call" title="Call Us">
+        <i class="fas fa-phone"></i>
+    </a>
+
+    <a href="mailto:rajcaterersnagpur@gmail.com" class="floating-email" title="Email Us">
+        <i class="fas fa-envelope"></i>
+    </a>
+
+    <!-- ABOUT SECTION -->
+    <div class="container info-section" id="about">
+        <h2 class="section-heading" id="aboutHeading">About Us</h2>
+        <div class="info-content" id="aboutContent">
+            <p>Welcome to <strong>Raj Kitchen</strong> - Your trusted catering partner for all occasions. With years of experience in providing premium catering services, we specialize in authentic home-cooked meals prepared with the finest ingredients.</p>
+            <p>Our team of professional chefs is dedicated to delivering exceptional taste and quality in every dish. From intimate gatherings to large celebrations, we ensure every event is memorable with our customized catering solutions.</p>
+        </div>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <!-- CONTACT SECTION -->
+<div class="container info-section" id="contact-info">
+
+    <h2 class="section-heading" id="contactHeading">Contact Us</h2>
+
+    <div class="info-content" style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        width:100%;
+    ">
+
+        <!-- LEFT SIDE DETAILS -->
+        <div style="width:65%;">
+
+            <p>
+                <strong>
+                    <i class="fas fa-phone"></i>
+                    <span id="phoneLabel">Phone:</span>
+                </strong>
+                +91 9370002119
+            </p>
+
+            <p>
+                <strong>
+                    <i class="fas fa-envelope"></i>
+                    <span id="emailLabel">Email:</span>
+                </strong>
+                rajcaterersnagpur@gmail.com
+            </p>
+
+            <p>
+                <strong>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="locationLabel">Location:</span>
+                </strong>
+                89, Bhande Plot, Near Shankar Sai Mat,
+                Umred Road, Nagpur-440024.
+            </p>
+
+        </div>
+
+        <!-- RIGHT SIDE IMAGE -->
+        <div style="width:30%; text-align:right;">
+            <img src="img.jpeg" alt="Owner"
+                 style="
+                   width:150px;
+                   height:150px;
+                   border-radius:50%;
+                   object-fit:cover;
+                 ">
+        </div>
+
+    </div>
+</div>
+
+
+    <!-- TERMS SECTION -->
+    <div class="container rules-section" id="rules">
+        <h2 class="section-heading" id="termsHeading">Terms & Conditions</h2>
+        <div class="rules-content">
+            <ul class="rules-list" id="rulesList">
+                <li><strong id="rule1En">Advance Booking:</strong> <span id="rule1Text">Orders must be placed 1 day before delivery date.</span></li>
+                <li><strong id="rule2En">Payment Policy:</strong> <span id="rule2Text">Payment at booking or delivery.</span></li>
+                <li><strong id="rule3En">No Cancellation:</strong> <span id="rule3Text">No cancellation allowed once paid.</span></li>
+                <li><strong id="rule4En">Modification:</strong> <span id="rule4Text">Changes 24 hours in advance.</span></li>
+                <li><strong id="rule5En">Delivery:</strong> <span id="rule5Text">Charges may apply based on location.</span></li>
+                <li><strong id="rule6En">Quality Assurance:</strong> <span id="rule6Text">Fresh and hygienic food guaranteed.</span></li>
+                <li><strong id="rule7En">Extra Cost:</strong> <span id="rule7Text">Food will be served in containers, no extra charges for containers, but delivery charges applicable separately.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- MAPS SECTION -->
+    <div class="container maps-section" id="contact">
+        <h2 class="maps-title" id="mapsHeading">Visit Us</h2>
+        <div class="maps-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.7610498015233!2d79.11715281095783!3d21.122090584485104!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4b923950db9eb%3A0xe58e48031faef08!2sRAJ&#39;S%20KITCHEN!5e0!3m2!1sen!2sin!4v1769843077457!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="maps-iframe"></iframe>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
